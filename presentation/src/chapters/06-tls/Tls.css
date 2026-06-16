@@ -1,0 +1,18 @@
+.tls-scene { color: var(--text); display: flex; flex-direction: column; justify-content: center; min-height: 100%; gap: var(--space-5); }
+.tls-hero { font-size: 120px; font-weight: 200; margin: 0; }
+.tls-sub { font-size: 48px; color: var(--accent); margin: 0; }
+.tls-goals { flex-direction: row; gap: var(--space-5); flex-wrap: wrap; }
+.tls-goal { padding: 24px 40px; border: var(--rule-w) solid var(--accent); font-size: 36px; opacity: 0; animation: tls-in 450ms forwards; }
+@keyframes tls-in { to { opacity: 1; } }
+.tls-flow { align-items: flex-start; }
+.tls-step-idx { font-size: 96px; color: var(--accent); }
+.tls-step-label { font-family: var(--font-mono); font-size: 56px; font-weight: 200; margin: 8px 0; }
+.tls-step-sub { font-size: 28px; color: var(--text-2); margin: 0; }
+.tls-compare { flex-direction: row; gap: var(--space-7); }
+.tls-ver { display: flex; flex-direction: column; align-items: center; padding: var(--space-7); border: var(--rule-w) solid var(--rule); font-size: 24px; }
+.tls-ver .hero-num { font-size: 80px; color: var(--accent); }
+.tls-muted { opacity: 0.45; }
+.tls-badge { font-family: var(--font-mono); font-size: 40px; color: var(--accent); border: 2px solid var(--accent); padding: 12px 24px; }
+.tls-tag p { font-size: 32px; color: var(--text-2); margin: 16px 0 0; }
+.tls-done h2 { font-size: 96px; font-weight: 200; margin: 0; }
+.tls-done p { font-size: 36px; color: var(--accent); }

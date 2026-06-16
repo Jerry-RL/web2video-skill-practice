@@ -1,0 +1,41 @@
+/* 11-layout-paint */
+.lp-scene {
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100%;
+  gap: var(--space-4);
+}
+.lp-visual {
+  width: 200px;
+  height: 120px;
+  border: var(--rule-w) solid var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+.lp-visual-inner {
+  position: absolute;
+  inset: 12px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  animation: lp-pulse 1.2s ease-in-out infinite;
+}
+@keyframes lp-pulse {
+  0%, 100% { opacity: 0.5; transform: scaleX(0.6); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+.lp-step-num {
+  font-size: 72px;
+  color: var(--accent);
+  line-height: 1;
+  opacity: 0.35;
+}
+.lp-label {
+  font-size: clamp(36px, 3.5vw, 56px);
+  font-weight: 200;
+  margin: 0;
+  max-width: 22ch;
+  line-height: 1.25;
+}

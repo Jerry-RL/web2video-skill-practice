@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0a0b;
+  --sidebar: #141416;
+  --surface: #18181b;
+  --surface-elevated: #222225;
+  --canvas: #111113;
+  --border: #2a2a2e;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --text-subtle: #71717a;
+  --code-text: #d4d4d8;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --gradient-start: #3b82f6;
+  --gradient-end: #8b5cf6;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  @apply antialiased;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.canvas-texture {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Markdown artifact preview */
+.md-preview h1 {
+  @apply mb-4 mt-2 text-2xl font-bold text-white;
+}
+.md-preview h2 {
+  @apply mb-3 mt-6 text-xl font-semibold text-white;
+}
+.md-preview h3 {
+  @apply mb-2 mt-4 text-lg font-medium text-zinc-100;
+}
+.md-preview h4,
+.md-preview h5,
+.md-preview h6 {
+  @apply mb-2 mt-3 font-medium text-zinc-200;
+}
+.md-preview p {
+  @apply mb-3 text-zinc-300;
+}
+.md-preview ul {
+  @apply mb-4 list-disc space-y-1 pl-5;
+}
+.md-preview ol {
+  @apply mb-4 list-decimal space-y-1 pl-5;
+}
+.md-preview li {
+  @apply text-zinc-300;
+}
+.md-preview hr {
+  @apply my-6 border-[var(--border)];
+}
+.md-preview code {
+  @apply rounded bg-[var(--surface-elevated)] px-1 py-0.5 font-mono text-xs text-sky-300;
+}
+.md-preview pre {
+  @apply mb-4 overflow-x-auto rounded-lg border border-[var(--border)] bg-[#0d0d0f] p-4;
+}
+.md-preview pre code {
+  @apply bg-transparent p-0 text-[var(--code-text)];
+}
+.md-preview a {
+  @apply text-[var(--accent)] underline underline-offset-2 hover:text-[var(--accent-hover)];
+}
+.md-preview strong {
+  @apply font-semibold text-white;
+}

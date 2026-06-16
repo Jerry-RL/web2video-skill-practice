@@ -1,0 +1,43 @@
+.tcp-scene { color: var(--text); display: flex; flex-direction: column; justify-content: center; min-height: 100%; gap: var(--space-5); }
+.tcp-hero { font-size: 140px; font-weight: 200; margin: 0; line-height: 1; }
+.tcp-hero-sub { font-size: 48px; color: var(--accent); margin: 0; }
+.tcp-handshake-preview { width: 60%; max-height: 200px; }
+.tcp-svg-line { stroke: var(--accent); stroke-width: 2; fill: none; stroke-dasharray: 200; animation: tcp-draw 800ms forwards; }
+.tcp-svg-delay { animation-delay: 300ms; }
+.tcp-svg-delay2 { animation-delay: 600ms; }
+.tcp-svg-label { font-family: var(--font-mono); font-size: 20px; fill: var(--text-mute); }
+@keyframes tcp-draw { to { stroke-dashoffset: 0; } from { stroke-dashoffset: 200; } }
+
+.tcp-ports { flex-direction: row; gap: var(--space-7); }
+.tcp-port-card {
+  padding: var(--space-7); border: var(--rule-w) solid var(--rule);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 28px;
+}
+.tcp-port-accent { border-color: var(--accent); background: var(--accent-soft); }
+.tcp-port-card .hero-num { font-size: 96px; color: var(--accent); }
+
+.tcp-pool-grid { display: flex; gap: 16px; margin: var(--space-5) 0; }
+.tcp-pool-slot {
+  width: 80px; height: 48px; border: var(--rule-w) solid var(--rule);
+  opacity: 0; animation: tcp-pop 400ms forwards;
+}
+.tcp-active { background: var(--accent); border-color: var(--accent); }
+@keyframes tcp-pop { to { opacity: 1; } }
+.tcp-code { font-family: var(--font-mono); font-size: 24px; color: var(--accent); }
+
+.tcp-tag-h { font-size: 72px; font-weight: 200; margin: 0; }
+.tcp-tag-p { font-size: 40px; color: var(--accent); margin: 8px 0 0; }
+
+.tcp-step { flex-direction: row; align-items: center; gap: var(--space-7); }
+.tcp-step-num { font-size: 120px; color: var(--accent); line-height: 1; }
+.tcp-step-msg { font-size: 64px; font-weight: 200; margin: 8px 0; font-family: var(--font-mono); }
+.tcp-step-sub { font-size: 28px; color: var(--text-2); margin: 0; }
+.tcp-step-svg { flex: 1; max-width: 400px; }
+.tcp-packet-line { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 220; animation: tcp-packet 1s forwards; }
+.tcp-packet-head { fill: var(--accent); }
+@keyframes tcp-packet { to { stroke-dashoffset: 0; } from { stroke-dashoffset: 220; } }
+
+.tcp-rtt { flex-direction: row; align-items: center; gap: var(--space-7); }
+.tcp-rtt-num { font-size: 180px; color: var(--accent); }
+.tcp-rtt-label { font-size: 48px; font-weight: 200; margin: 0; }
+.tcp-rtt-sub { font-size: 28px; color: var(--text-2); margin: 8px 0 0; }

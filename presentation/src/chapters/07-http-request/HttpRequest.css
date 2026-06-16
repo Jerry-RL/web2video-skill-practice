@@ -1,0 +1,8 @@
+.hr-scene { color: var(--text); display: flex; flex-direction: column; justify-content: center; min-height: 100%; gap: var(--space-5); }
+.hr-phase { color: var(--accent); }
+.hr-label { font-size: clamp(48px, 4.5vw, 72px); font-weight: 200; margin: 0; max-width: 18ch; line-height: 1.15; }
+.hr-pre { font-family: var(--font-mono); font-size: 28px; color: var(--text-2); margin: 0; white-space: pre-wrap; }
+.hr-lock-svg { width: 100px; color: var(--accent); animation: hr-lock 800ms ease-out; }
+@keyframes hr-lock { from { opacity: 0; transform: scale(0.8); } }
+.hr-tls .hr-label { color: var(--text); }
+.hr-http .hr-label { color: var(--accent); }

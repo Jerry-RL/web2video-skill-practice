@@ -1,0 +1,10 @@
+[
+  "现代浏览器和系统会跑 Happy Eyeballs：IPv6 和 IPv4 一起试，谁快用谁。",
+  "避免单一协议卡住，傻等超时。",
+  "DoH 能加密 DNS，防中间人篡改，但会多一点点延迟。",
+  "你开 DevTools Network，Timing 里有个 DNS Lookup。",
+  "显示 0，说明这次命中缓存了。",
+  "IP 到手，下一步：TCP 三次握手。",
+  "连对方 80 端口走 HTTP，443 走 HTTPS。",
+  "浏览器按 origin 维护连接池，scheme 加 host 加 port 算一个。"
+]

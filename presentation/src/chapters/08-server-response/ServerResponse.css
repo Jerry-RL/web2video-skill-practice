@@ -1,0 +1,6 @@
+.sr-scene { color: var(--text); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 100%; gap: var(--space-5); }
+.sr-header-line { width: 120px; height: 4px; background: var(--accent); animation: sr-grow 600ms forwards; }
+@keyframes sr-grow { from { width: 0; } }
+.sr-status { font-family: var(--font-mono); font-size: 160px; font-weight: 200; color: var(--accent); line-height: 1; }
+.sr-ok { color: var(--accent); }
+.sr-label { font-size: clamp(40px, 4vw, 64px); font-weight: 200; margin: 0; max-width: 20ch; line-height: 1.2; }

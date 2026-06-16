@@ -1,0 +1,14 @@
+[
+  "Accept-Encoding 说 gzip、br 你都能解。",
+  "Cookie 按 domain、path、secure、SameSite 筛选，只发匹配的。",
+  "本地有缓存？会带 If-Modified-Since 或 If-None-Match 做条件请求。",
+  "服务器回 304，直接用缓存，body 都不用下。",
+  "HTTP/2 和 HTTP/3 还能标 Priority，HTML 最高，图片偏低。",
+  "HTTP 版本也有讲究。",
+  "HTTP/1.1 一个连接基本串行，浏览器通常对同域名开 6 条左右并行连接。",
+  "HTTP/2 多路复用，一条连接同时跑多个请求，队头阻塞没了。",
+  "TLS 握手里 ALPN 协商好，浏览器会优先用 HTTP/2。",
+  "HTTP/3 基于 QUIC 走 UDP，握手更短，TCP 层队头阻塞也绕开了。",
+  "请求发出，等服务器响应。状态码决定浏览器下一步怎么走。",
+  "200 OK，正常，继续解析 body。"
+]

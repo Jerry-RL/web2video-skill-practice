@@ -1,0 +1,13 @@
+{
+  "kind": "plan",
+  "tabs": ["script", "outline", "theme", "assets", "devMode"],
+  "requiredSelections": ["themeId", "assetStrategy", "developmentMode"],
+  "checklist": [
+    { "id": "script_l1", "label": "口播稿 L1 已通过", "auto": true, "required": true },
+    { "id": "outline_l1", "label": "大纲 L1 已通过", "auto": true, "required": true },
+    { "id": "limits_ok", "label": "章节/step 在限制内", "auto": true, "required": true },
+    { "id": "script_read", "label": "已阅读口播节奏", "required": true },
+    { "id": "outline_read", "label": "已确认章节切分与信息池", "required": true },
+    { "id": "theme_picked", "label": "已选择主题", "required": true }
+  ]
+}

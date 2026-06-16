@@ -1,0 +1,20 @@
+{
+  "name": "doc2video-platform",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @doc2video/shared && npm run build -w @doc2video/validation && npm run build -w @doc2video/skill-runtime && npm run build -w @doc2video/worker-ingest && npm run build -w @doc2video/worker-agent && npm run build -w @doc2video/worker-scaffold && npm run build -w @doc2video/worker-registry && npm run build -w @doc2video/worker-build && npm run build -w @doc2video/worker-deliver && npm run build -w @doc2video/sandbox-manager && npm run build -w @doc2video/api && npm run build -w @doc2video/web",
+    "dev:api": "npm run build -w @doc2video/api && npm run start -w @doc2video/api",
+    "dev:web": "npm run dev -w @doc2video/web",
+    "test": "npm run test -w @doc2video/shared && npm run test -w @doc2video/validation && npm run test -w @doc2video/skill-runtime && npm run test -w @doc2video/worker-ingest && npm run test -w @doc2video/worker-agent && npm run test -w @doc2video/worker-scaffold && npm run test -w @doc2video/worker-registry && npm run test -w @doc2video/worker-build && npm run test -w @doc2video/worker-deliver && npm run test -w @doc2video/sandbox-manager && npm run test -w @doc2video/api",
+    "typecheck": "npm run build",
+    "smoke": "npm run build && node scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

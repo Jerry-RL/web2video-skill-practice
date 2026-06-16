@@ -1,0 +1,19 @@
+[
+  "收响应头，3xx 重定向回 DNS，304 走缓存，200 继续。",
+  "HTML 流式下载解析，建 DOM，遇 CSS 建 CSSOM，遇脚本看 async defer。",
+  "预加载扫描器提前拉子资源。",
+  "DOM 加 CSSOM 建渲染树，布局算几何，绘制出指令并分层，GPU 合成上屏。",
+  "子资源继续加载，DOMContentLoaded 和 load 依次触发。",
+  "优化可以按阶段记。",
+  "DNS 用 CDN、dns-prefetch、拉长 TTL。",
+  "连接上 HTTP/2 或 HTTP/3、Keep-Alive、preconnect。",
+  "请求少重定向、CDN、gzip br 压缩、缓存头设对。",
+  "解析精简 HTML、defer async 脚本、关键 CSS 内联、非关键 CSS 延迟。",
+  "渲染躲强制同步布局，动画用 transform opacity，图片懒加载。",
+  "脚本砍长任务、Web Worker、代码分割、Tree Shaking。",
+  "从敲 URL 到看见页面，七层协议、几十个系统一起协作。",
+  "搞懂这条链，你不只能查性能，设计系统也会更稳。",
+  "HTTP/3、WebTransport、边缘计算还在演进，流程会变。",
+  "但盯住每一毫秒延迟、理清资源依赖、平衡安全和性能，这点不会变。",
+  "评论区聊聊：你踩过哪个环节的坑？DevTools 里哪一栏帮过你最多？"
+]

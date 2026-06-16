@@ -1,0 +1,1112 @@
+[
+  {
+    "chapter": "coldopen",
+    "step": 1,
+    "text": "你地址栏敲个网址，回车，页面就出来了。",
+    "audio": "coldopen/1.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 2,
+    "text": "看起来是一瞬间的事。",
+    "audio": "coldopen/2.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 3,
+    "text": "其实背后，操作系统、网络、浏览器内核、渲染引擎，全在配合干活。",
+    "audio": "coldopen/3.mp3"
+  },
+  {
+    "chapter": "coldopen",
+    "step": 4,
+    "text": "这条链路搞懂了，你查性能瓶颈、设计 Web 应用，都会准很多。",
+    "audio": "coldopen/4.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 1,
+    "text": "先说地址栏。你还没按回车，浏览器其实已经在动了。",
+    "audio": "address-bar/1.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 2,
+    "text": "Chrome、Firefox、Edge 都会边打字边干活。",
+    "audio": "address-bar/2.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 3,
+    "text": "它会翻你的历史记录、书签、常用搜索词，给你下拉补全。",
+    "audio": "address-bar/3.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 4,
+    "text": "这部分是浏览器 UI 线程干的，跟网络还没关系。",
+    "audio": "address-bar/4.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 5,
+    "text": "你要是输的是个熟 HTTPS 站点，它还可能偷偷做 DNS 预解析。",
+    "audio": "address-bar/5.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 6,
+    "text": "甚至提前 TCP、TLS 预连接，跟页面里写 preconnect 一个道理。",
+    "audio": "address-bar/6.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 7,
+    "text": "这些试探不会占正式导航，但能省后面一大截延迟。",
+    "audio": "address-bar/7.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 8,
+    "text": "你按下回车，浏览器得先做几件事。",
+    "audio": "address-bar/8.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 9,
+    "text": "纯域名 example.com？它会自动补 http:// 前缀。",
+    "audio": "address-bar/9.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 10,
+    "text": "国际化域名会转成 Punycode。",
+    "audio": "address-bar/10.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 11,
+    "text": "多余斜杠、乱编码、片段标识符 #，都会规范化。",
+    "audio": "address-bar/11.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 12,
+    "text": "协议不一样，走的路也不一样。",
+    "audio": "address-bar/12.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 13,
+    "text": "http 或 https，走标准导航。",
+    "audio": "address-bar/13.mp3"
+  },
+  {
+    "chapter": "address-bar",
+    "step": 14,
+    "text": "javascript:、mailto:、file:，各找各的处理程序，不发网络请求。",
+    "audio": "address-bar/14.mp3"
+  },
+  {
+    "chapter": "security-gate",
+    "step": 1,
+    "text": "data:、blob: 这种内联协议，直接在当前页渲染。",
+    "audio": "security-gate/1.mp3"
+  },
+  {
+    "chapter": "security-gate",
+    "step": 2,
+    "text": "当前页有没保存的表单，可能弹 beforeunload 问你走不走。",
+    "audio": "security-gate/2.mp3"
+  },
+  {
+    "chapter": "security-gate",
+    "step": 3,
+    "text": "新导航会新建一条 Session History，换掉当前 document。",
+    "audio": "security-gate/3.mp3"
+  },
+  {
+    "chapter": "security-gate",
+    "step": 4,
+    "text": "除非是同文档导航，比如 hashchange 或 pushState。",
+    "audio": "security-gate/4.mp3"
+  },
+  {
+    "chapter": "security-gate",
+    "step": 5,
+    "text": "真正发请求之前，还有几道安全关卡。",
+    "audio": "security-gate/5.mp3"
+  },
+  {
+    "chapter": "security-gate",
+    "step": 6,
+    "text": "HSTS 记得住：这域名以前说过必须 HTTPS，http 会被强制改成 https。",
+    "audio": "security-gate/6.mp3"
+  },
+  {
+    "chapter": "dns",
+    "step": 1,
+    "text": "这检查不用联网，全靠本地缓存。",
+    "audio": "dns/1.mp3"
+  },
+  {
+    "chapter": "dns",
+    "step": 2,
+    "text": "你已经在 HTTPS 页面上，子资源还想走 HTTP？混合内容策略会拦。",
+    "audio": "dns/2.mp3"
+  },
+  {
+    "chapter": "dns",
+    "step": 3,
+    "text": "Google Safe Browsing 会查黑名单，命中就给你警告页。",
+    "audio": "dns/3.mp3"
+  },
+  {
+    "chapter": "dns",
+    "step": 4,
+    "text": "企业策略、浏览器扩展，也能在请求发出前取消或改掉。",
+    "audio": "dns/4.mp3"
+  },
+  {
+    "chapter": "dns",
+    "step": 5,
+    "text": "关卡过了，才进网络层。第一步：DNS 解析。",
+    "audio": "dns/5.mp3"
+  },
+  {
+    "chapter": "dns",
+    "step": 6,
+    "text": "把人类记得住的域名，翻译成机器认识的 IP。",
+    "audio": "dns/6.mp3"
+  },
+  {
+    "chapter": "dns",
+    "step": 7,
+    "text": "浏览器先查自己的 DNS 缓存，TTL 通常很短，大概几十秒。",
+    "audio": "dns/7.mp3"
+  },
+  {
+    "chapter": "dns",
+    "step": 8,
+    "text": "命中了，几乎零耗时。",
+    "audio": "dns/8.mp3"
+  },
+  {
+    "chapter": "dns",
+    "step": 9,
+    "text": "没命中，查操作系统缓存。Windows 用 ipconfig，Linux 走 nscd 或 systemd-resolved。",
+    "audio": "dns/9.mp3"
+  },
+  {
+    "chapter": "dns",
+    "step": 10,
+    "text": "再不行，本地解析器读配置，找 ISP 或 8.8.8.8 这类公共 DNS。",
+    "audio": "dns/10.mp3"
+  },
+  {
+    "chapter": "dns",
+    "step": 11,
+    "text": "递归 DNS 一路问根服务器、顶级域、权威服务器，拿到 IP。",
+    "audio": "dns/11.mp3"
+  },
+  {
+    "chapter": "dns",
+    "step": 12,
+    "text": "中间还可能展开 CNAME 别名。",
+    "audio": "dns/12.mp3"
+  },
+  {
+    "chapter": "tcp",
+    "step": 1,
+    "text": "现代浏览器和系统会跑 Happy Eyeballs：IPv6 和 IPv4 一起试，谁快用谁。",
+    "audio": "tcp/1.mp3"
+  },
+  {
+    "chapter": "tcp",
+    "step": 2,
+    "text": "避免单一协议卡住，傻等超时。",
+    "audio": "tcp/2.mp3"
+  },
+  {
+    "chapter": "tcp",
+    "step": 3,
+    "text": "DoH 能加密 DNS，防中间人篡改，但会多一点点延迟。",
+    "audio": "tcp/3.mp3"
+  },
+  {
+    "chapter": "tcp",
+    "step": 4,
+    "text": "你开 DevTools Network，Timing 里有个 DNS Lookup。",
+    "audio": "tcp/4.mp3"
+  },
+  {
+    "chapter": "tcp",
+    "step": 5,
+    "text": "显示 0，说明这次命中缓存了。",
+    "audio": "tcp/5.mp3"
+  },
+  {
+    "chapter": "tcp",
+    "step": 6,
+    "text": "IP 到手，下一步：TCP 三次握手。",
+    "audio": "tcp/6.mp3"
+  },
+  {
+    "chapter": "tcp",
+    "step": 7,
+    "text": "连对方 80 端口走 HTTP，443 走 HTTPS。",
+    "audio": "tcp/7.mp3"
+  },
+  {
+    "chapter": "tcp",
+    "step": 8,
+    "text": "浏览器按 origin 维护连接池，scheme 加 host 加 port 算一个。",
+    "audio": "tcp/8.mp3"
+  },
+  {
+    "chapter": "tls",
+    "step": 1,
+    "text": "有空闲的 keep-alive 连接？直接复用，握手都省了。",
+    "audio": "tls/1.mp3"
+  },
+  {
+    "chapter": "tls",
+    "step": 2,
+    "text": "所以你反复刷同一个站，会感觉明显更快。",
+    "audio": "tls/2.mp3"
+  },
+  {
+    "chapter": "tls",
+    "step": 3,
+    "text": "没连接可复用，才走标准三次握手。",
+    "audio": "tls/3.mp3"
+  },
+  {
+    "chapter": "tls",
+    "step": 4,
+    "text": "客户端发 SYN，带随机初始序列号。",
+    "audio": "tls/4.mp3"
+  },
+  {
+    "chapter": "tls",
+    "step": 5,
+    "text": "服务器回 SYN-ACK，确认你的 SYN，再发自己的序列号。",
+    "audio": "tls/5.mp3"
+  },
+  {
+    "chapter": "tls",
+    "step": 6,
+    "text": "客户端发 ACK，连接建立。这个 ACK 里可以顺带塞 HTTP 请求数据。",
+    "audio": "tls/6.mp3"
+  },
+  {
+    "chapter": "tls",
+    "step": 7,
+    "text": "至少消耗 1 个 RTT。跨国站点，几十到几百毫秒都正常。",
+    "audio": "tls/7.mp3"
+  },
+  {
+    "chapter": "tls",
+    "step": 8,
+    "text": "HTTPS 站点，TCP 上面还得 TLS 握手。",
+    "audio": "tls/8.mp3"
+  },
+  {
+    "chapter": "tls",
+    "step": 9,
+    "text": "目的是协商加密算法、交换密钥、验证服务器身份。",
+    "audio": "tls/9.mp3"
+  },
+  {
+    "chapter": "tls",
+    "step": 10,
+    "text": "TLS 1.3 是现在主流。客户端先发 ClientHello。",
+    "audio": "tls/10.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 1,
+    "text": "带上支持的版本、密码套件、随机数，还有 SNI，告诉服务器你要访问哪个域名。",
+    "audio": "http-request/1.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 2,
+    "text": "服务器回 ServerHello、证书链、密钥交换参数。",
+    "audio": "http-request/2.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 3,
+    "text": "客户端校验证书：受信任 CA 签的？域名对得上？过期没？吊销没？",
+    "audio": "http-request/3.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 4,
+    "text": "OCSP 或 CRL 检查通常异步，不卡主流程。",
+    "audio": "http-request/4.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 5,
+    "text": "双方用 ECDHE 算会话密钥，前向安全：私钥泄露也解不开以前的通信。",
+    "audio": "http-request/5.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 6,
+    "text": "Finished 消息一发，加密通道就绪。",
+    "audio": "http-request/6.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 7,
+    "text": "TLS 1.3 把握手压到 1-RTT，比 1.2 的 2-RTT 快一截。",
+    "audio": "http-request/7.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 8,
+    "text": "还支持 0-RTT，第一个请求就能带数据，但有重放风险，只适合幂等请求。",
+    "audio": "http-request/8.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 9,
+    "text": "Session Ticket 能让下次连接恢复会话，跳过一大段证书验证。",
+    "audio": "http-request/9.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 10,
+    "text": "连接建好了，浏览器组装 HTTP 请求发出去。",
+    "audio": "http-request/10.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 11,
+    "text": "典型 GET 长这样：第一行是方法和路径和版本。",
+    "audio": "http-request/11.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 12,
+    "text": "Host 头必填，虚拟主机靠它区分。",
+    "audio": "http-request/12.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 13,
+    "text": "User-Agent 告诉服务器你是谁。",
+    "audio": "http-request/13.mp3"
+  },
+  {
+    "chapter": "http-request",
+    "step": 14,
+    "text": "Accept 声明你能吃什么格式的响应。",
+    "audio": "http-request/14.mp3"
+  },
+  {
+    "chapter": "server-response",
+    "step": 1,
+    "text": "Accept-Encoding 说 gzip、br 你都能解。",
+    "audio": "server-response/1.mp3"
+  },
+  {
+    "chapter": "server-response",
+    "step": 2,
+    "text": "Cookie 按 domain、path、secure、SameSite 筛选，只发匹配的。",
+    "audio": "server-response/2.mp3"
+  },
+  {
+    "chapter": "server-response",
+    "step": 3,
+    "text": "本地有缓存？会带 If-Modified-Since 或 If-None-Match 做条件请求。",
+    "audio": "server-response/3.mp3"
+  },
+  {
+    "chapter": "server-response",
+    "step": 4,
+    "text": "服务器回 304，直接用缓存，body 都不用下。",
+    "audio": "server-response/4.mp3"
+  },
+  {
+    "chapter": "server-response",
+    "step": 5,
+    "text": "HTTP/2 和 HTTP/3 还能标 Priority，HTML 最高，图片偏低。",
+    "audio": "server-response/5.mp3"
+  },
+  {
+    "chapter": "server-response",
+    "step": 6,
+    "text": "HTTP 版本也有讲究。",
+    "audio": "server-response/6.mp3"
+  },
+  {
+    "chapter": "server-response",
+    "step": 7,
+    "text": "HTTP/1.1 一个连接基本串行，浏览器通常对同域名开 6 条左右并行连接。",
+    "audio": "server-response/7.mp3"
+  },
+  {
+    "chapter": "server-response",
+    "step": 8,
+    "text": "HTTP/2 多路复用，一条连接同时跑多个请求，队头阻塞没了。",
+    "audio": "server-response/8.mp3"
+  },
+  {
+    "chapter": "server-response",
+    "step": 9,
+    "text": "TLS 握手里 ALPN 协商好，浏览器会优先用 HTTP/2。",
+    "audio": "server-response/9.mp3"
+  },
+  {
+    "chapter": "server-response",
+    "step": 10,
+    "text": "HTTP/3 基于 QUIC 走 UDP，握手更短，TCP 层队头阻塞也绕开了。",
+    "audio": "server-response/10.mp3"
+  },
+  {
+    "chapter": "server-response",
+    "step": 11,
+    "text": "请求发出，等服务器响应。状态码决定浏览器下一步怎么走。",
+    "audio": "server-response/11.mp3"
+  },
+  {
+    "chapter": "server-response",
+    "step": 12,
+    "text": "200 OK，正常，继续解析 body。",
+    "audio": "server-response/12.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 1,
+    "text": "301、308 永久重定向，浏览器会缓存映射。",
+    "audio": "html-parse/1.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 2,
+    "text": "302、307 临时重定向，跟着 Location 头重新导航。",
+    "audio": "html-parse/2.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 3,
+    "text": "304 Not Modified，缓存有效，本地磁盘或内存直接加载。",
+    "audio": "html-parse/3.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 4,
+    "text": "401、403 可能弹认证或显示错误页。",
+    "audio": "html-parse/4.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 5,
+    "text": "500 就是服务端炸了，给你错误页。",
+    "audio": "html-parse/5.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 6,
+    "text": "响应头里的安全策略，这时候开始管页面行为。",
+    "audio": "html-parse/6.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 7,
+    "text": "CSP 规定脚、样式、图、字体能从哪加载，违规就拦，控制台报错。",
+    "audio": "html-parse/7.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 8,
+    "text": "X-Frame-Options 管能不能被 iframe 嵌进去。",
+    "audio": "html-parse/8.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 9,
+    "text": "COOP 配合 COEP，做跨域窗口隔离，沙箱更安全。",
+    "audio": "html-parse/9.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 10,
+    "text": "Strict-Transport-Security 再次强调：以后这段时间强制 HTTPS。",
+    "audio": "html-parse/10.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 11,
+    "text": "Set-Cookie 按 Secure、HttpOnly、SameSite 存新 cookie。",
+    "audio": "html-parse/11.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 12,
+    "text": "浏览器不会傻等整个 HTML 下完才动手。",
+    "audio": "html-parse/12.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 13,
+    "text": "现代浏览器支持流式解析，边收包边做词法分析，边建 DOM。",
+    "audio": "html-parse/13.mp3"
+  },
+  {
+    "chapter": "html-parse",
+    "step": 14,
+    "text": "首屏内容能更快冒出来。",
+    "audio": "html-parse/14.mp3"
+  },
+  {
+    "chapter": "css-render",
+    "step": 1,
+    "text": "HTML 解析第一步：按 Content-Type 或 meta charset，把字节解码成 Unicode。",
+    "audio": "css-render/1.mp3"
+  },
+  {
+    "chapter": "css-render",
+    "step": 2,
+    "text": "解析器是个状态机，逐字符读，吐出各种 token。",
+    "audio": "css-render/2.mp3"
+  },
+  {
+    "chapter": "css-render",
+    "step": 3,
+    "text": "开始标签、结束标签、自闭合标签、注释、文本、DOCTYPE 都有。",
+    "audio": "css-render/3.mp3"
+  },
+  {
+    "chapter": "css-render",
+    "step": 4,
+    "text": "解析器按嵌套规则建 DOM 树。html、head、title、body、p，一层层挂上去。",
+    "audio": "css-render/4.mp3"
+  },
+  {
+    "chapter": "css-render",
+    "step": 5,
+    "text": "HTML 不规范？比如缺 tbody，解析器会自动补，保证结构完整。",
+    "audio": "css-render/5.mp3"
+  },
+  {
+    "chapter": "css-render",
+    "step": 6,
+    "text": "遇到 CSS link，会下载建 CSSOM，阻塞渲染但不阻塞 HTML 解析继续。",
+    "audio": "css-render/6.mp3"
+  },
+  {
+    "chapter": "css-render",
+    "step": 7,
+    "text": "CSSOM 没就绪，渲染树出不来，首次绘制会推迟。",
+    "audio": "css-render/7.mp3"
+  },
+  {
+    "chapter": "css-render",
+    "step": 8,
+    "text": "普通 script 没 async 没 defer？解析器停住，等脚本下载执行完再继续。",
+    "audio": "css-render/8.mp3"
+  },
+  {
+    "chapter": "css-render",
+    "step": 9,
+    "text": "因为脚本可能 document.write 改还没解析完的 HTML。",
+    "audio": "css-render/9.mp3"
+  },
+  {
+    "chapter": "css-render",
+    "step": 10,
+    "text": "async 脚本下载不阻塞，下完立刻执行，执行时仍会卡解析。",
+    "audio": "css-render/10.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 1,
+    "text": "defer 下载不阻塞，解析完、DOMContentLoaded 前按顺序执行。",
+    "audio": "layout-paint/1.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 2,
+    "text": "type=\"module\" 默认像 defer，还要 CORS。",
+    "audio": "layout-paint/2.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 3,
+    "text": "CSS 也一样流式解析，但样式表下载会卡渲染树。",
+    "audio": "layout-paint/3.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 4,
+    "text": "@import 会串行再拉一张表，尽量别用。",
+    "audio": "layout-paint/4.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 5,
+    "text": "媒体查询不匹配的样式不阻塞渲染，但可能还是会下载。",
+    "audio": "layout-paint/5.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 6,
+    "text": "DOM 加 CSSOM，拼出渲染树。",
+    "audio": "layout-paint/6.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 7,
+    "text": "display:none 的元素和子孙不要，visibility:hidden 还在，只是看不见。",
+    "audio": "layout-paint/7.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 8,
+    "text": "每个可见节点变成 RenderObject，带着布局要用的宽高颜色信息。",
+    "audio": "layout-paint/8.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 9,
+    "text": "布局阶段算几何：宽、高、x、y 坐标。",
+    "audio": "layout-paint/9.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 10,
+    "text": "从根往下递归，盒模型、包含块、浮动、定位、flex、grid 全算上。",
+    "audio": "layout-paint/10.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 11,
+    "text": "窗口 resize、DOM 增删、改尺寸位置属性，都会触发布局。",
+    "audio": "layout-paint/11.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 12,
+    "text": "读 offsetHeight 这类属性，可能强制同步布局，性能杀手。",
+    "audio": "layout-paint/12.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 13,
+    "text": "优化思路：少改布局属性，动画尽量用 transform 和 opacity，只走合成。",
+    "audio": "layout-paint/13.mp3"
+  },
+  {
+    "chapter": "layout-paint",
+    "step": 14,
+    "text": "绘制阶段把渲染对象变成屏幕像素。",
+    "audio": "layout-paint/14.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 1,
+    "text": "背景、边框、文字、阴影，拆成绘制指令，按 z-index 层叠顺序画。",
+    "audio": "javascript/1.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 2,
+    "text": "浏览器还会分层。3D transform、will-change、video、canvas、iframe、滚动容器，都可能单独成层。",
+    "audio": "javascript/2.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 3,
+    "text": "每层画成位图，合成器再合并。动画只重绘变的层，不用整页重画。",
+    "audio": "javascript/3.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 4,
+    "text": "合成在 GPU 上跑，图层当纹理上传，三角形网格渲染，很快。",
+    "audio": "javascript/4.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 5,
+    "text": "几个性能指标你得认识。",
+    "audio": "javascript/5.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 6,
+    "text": "FP 是首次画出任何像素。",
+    "audio": "javascript/6.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 7,
+    "text": "FCP 是首次画出有意义内容，文字、图、非空 canvas。",
+    "audio": "javascript/7.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 8,
+    "text": "LCP 是最大内容元素画完，Core Web Vitals 之一。",
+    "audio": "javascript/8.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 9,
+    "text": "TTI 是页面完全可交互的时间。",
+    "audio": "javascript/9.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 10,
+    "text": "脚本执行跟事件循环绑在一起。",
+    "audio": "javascript/10.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 11,
+    "text": "同步脚本阻塞解析，立刻跑。",
+    "audio": "javascript/11.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 12,
+    "text": "defer 在 HTML 解析完、DOMContentLoaded 前跑，DOM 已经就绪。",
+    "audio": "javascript/12.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 13,
+    "text": "async 下完就跑，顺序不保证。",
+    "audio": "javascript/13.mp3"
+  },
+  {
+    "chapter": "javascript",
+    "step": 14,
+    "text": "document.createElement 动态插脚本，默认异步，async=false 能改同步。",
+    "audio": "javascript/14.mp3"
+  },
+  {
+    "chapter": "subresources",
+    "step": 1,
+    "text": "主线程跑事件循环，不断从队列取任务。",
+    "audio": "subresources/1.mp3"
+  },
+  {
+    "chapter": "subresources",
+    "step": 2,
+    "text": "宏任务：整段 script、setTimeout、I/O、UI 渲染。",
+    "audio": "subresources/2.mp3"
+  },
+  {
+    "chapter": "subresources",
+    "step": 3,
+    "text": "微任务：Promise.then、MutationObserver、queueMicrotask。",
+    "audio": "subresources/3.mp3"
+  },
+  {
+    "chapter": "subresources",
+    "step": 4,
+    "text": "微任务在当前宏任务结束后立刻清空，下一个宏任务之前。",
+    "audio": "subresources/4.mp3"
+  },
+  {
+    "chapter": "subresources",
+    "step": 5,
+    "text": "浏览器通常在宏任务间隙渲染，一帧夹在两个宏任务之间。",
+    "audio": "subresources/5.mp3"
+  },
+  {
+    "chapter": "subresources",
+    "step": 6,
+    "text": "同步代码或微任务堆太多，渲染被堵住，页面就卡。",
+    "audio": "subresources/6.mp3"
+  },
+  {
+    "chapter": "subresources",
+    "step": 7,
+    "text": "DOMContentLoaded：初始 HTML 解析完就触发，不含样式表、图片、子框架。",
+    "audio": "subresources/7.mp3"
+  },
+  {
+    "chapter": "subresources",
+    "step": 8,
+    "text": "defer 脚本在这事件前执行。",
+    "audio": "subresources/8.mp3"
+  },
+  {
+    "chapter": "subresources",
+    "step": 9,
+    "text": "load：所有依赖资源，样式、图、脚本，全加载完才触发。",
+    "audio": "subresources/9.mp3"
+  },
+  {
+    "chapter": "subresources",
+    "step": 10,
+    "text": "子资源加载也有策略。预加载扫描器边解析边扫剩余字节流。",
+    "audio": "subresources/10.mp3"
+  },
+  {
+    "chapter": "subresources",
+    "step": 11,
+    "text": "提前发现 link、img、script，尽早开下载，带宽吃满。",
+    "audio": "subresources/11.mp3"
+  },
+  {
+    "chapter": "subresources",
+    "step": 12,
+    "text": "优先级也分层。",
+    "audio": "subresources/12.mp3"
+  },
+  {
+    "chapter": "browser-arch",
+    "step": 1,
+    "text": "阻塞渲染的 CSS、head 里同步脚本，最高。",
+    "audio": "browser-arch/1.mp3"
+  },
+  {
+    "chapter": "browser-arch",
+    "step": 2,
+    "text": "defer 脚本、字体、视口内图片，偏高。",
+    "audio": "browser-arch/2.mp3"
+  },
+  {
+    "chapter": "browser-arch",
+    "step": 3,
+    "text": "async 脚本、视口外图片、preload 资源，偏低。",
+    "audio": "browser-arch/3.mp3"
+  },
+  {
+    "chapter": "browser-arch",
+    "step": 4,
+    "text": "缓存分好几层。",
+    "audio": "browser-arch/4.mp3"
+  },
+  {
+    "chapter": "browser-arch",
+    "step": 5,
+    "text": "Memory Cache 会话内，小但快。",
+    "audio": "browser-arch/5.mp3"
+  },
+  {
+    "chapter": "browser-arch",
+    "step": 6,
+    "text": "Disk Cache 持久化，大。",
+    "audio": "browser-arch/6.mp3"
+  },
+  {
+    "chapter": "browser-arch",
+    "step": 7,
+    "text": "Service Worker Cache 编程控制，能离线。",
+    "audio": "browser-arch/7.mp3"
+  },
+  {
+    "chapter": "browser-arch",
+    "step": 8,
+    "text": "Push Cache 是 HTTP/2 推送的临时缓存。",
+    "audio": "browser-arch/8.mp3"
+  },
+  {
+    "chapter": "browser-arch",
+    "step": 9,
+    "text": "Cache-Control、ETag、Last-Modified 管着，策略对了，重复请求能砍掉大半。",
+    "audio": "browser-arch/9.mp3"
+  },
+  {
+    "chapter": "browser-arch",
+    "step": 10,
+    "text": "现代浏览器是多进程架构，以 Chrome 为例。",
+    "audio": "browser-arch/10.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 1,
+    "text": "浏览器进程管地址栏、书签、网络、文件，就一个。",
+    "audio": "pipeline/1.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 2,
+    "text": "渲染进程通常一标签页一个，管解析、布局、绘制、JS，跑沙箱里权限受限。",
+    "audio": "pipeline/2.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 3,
+    "text": "GPU 进程专门搞合成和光栅化。",
+    "audio": "pipeline/3.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 4,
+    "text": "网络进程隔离网络栈。",
+    "audio": "pipeline/4.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 5,
+    "text": "站点隔离更狠：不同源页面，哪怕同标签 iframe，也可能分到不同渲染进程。",
+    "audio": "pipeline/5.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 6,
+    "text": "防 Spectre 这类侧信道攻击，代价是内存多占一些。",
+    "audio": "pipeline/6.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 7,
+    "text": "跨源导航可能启新渲染进程，旧进程回收，叫跨进程导航。",
+    "audio": "pipeline/7.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 8,
+    "text": "创建进程有开销，但一个标签崩了不影响别的，稳。",
+    "audio": "pipeline/8.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 9,
+    "text": "把整条链路串一遍。",
+    "audio": "pipeline/9.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 10,
+    "text": "你输入 URL 回车，先规范化，过 HSTS、Safe Browsing、扩展拦截。",
+    "audio": "pipeline/10.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 11,
+    "text": "DNS 多级缓存加递归查询，拿到 IP。",
+    "audio": "pipeline/11.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 12,
+    "text": "TCP 三次握手，可能复用连接池。",
+    "audio": "pipeline/12.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 13,
+    "text": "TLS 握手，验证书，协商密钥。",
+    "audio": "pipeline/13.mp3"
+  },
+  {
+    "chapter": "pipeline",
+    "step": 14,
+    "text": "发 HTTP 请求，带 Cookie 和条件缓存头。",
+    "audio": "pipeline/14.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 1,
+    "text": "收响应头，3xx 重定向回 DNS，304 走缓存，200 继续。",
+    "audio": "closing/1.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 2,
+    "text": "HTML 流式下载解析，建 DOM，遇 CSS 建 CSSOM，遇脚本看 async defer。",
+    "audio": "closing/2.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 3,
+    "text": "预加载扫描器提前拉子资源。",
+    "audio": "closing/3.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 4,
+    "text": "DOM 加 CSSOM 建渲染树，布局算几何，绘制出指令并分层，GPU 合成上屏。",
+    "audio": "closing/4.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 5,
+    "text": "子资源继续加载，DOMContentLoaded 和 load 依次触发。",
+    "audio": "closing/5.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 6,
+    "text": "优化可以按阶段记。",
+    "audio": "closing/6.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 7,
+    "text": "DNS 用 CDN、dns-prefetch、拉长 TTL。",
+    "audio": "closing/7.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 8,
+    "text": "连接上 HTTP/2 或 HTTP/3、Keep-Alive、preconnect。",
+    "audio": "closing/8.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 9,
+    "text": "请求少重定向、CDN、gzip br 压缩、缓存头设对。",
+    "audio": "closing/9.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 10,
+    "text": "解析精简 HTML、defer async 脚本、关键 CSS 内联、非关键 CSS 延迟。",
+    "audio": "closing/10.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 11,
+    "text": "渲染躲强制同步布局，动画用 transform opacity，图片懒加载。",
+    "audio": "closing/11.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 12,
+    "text": "脚本砍长任务、Web Worker、代码分割、Tree Shaking。",
+    "audio": "closing/12.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 13,
+    "text": "从敲 URL 到看见页面，七层协议、几十个系统一起协作。",
+    "audio": "closing/13.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 14,
+    "text": "搞懂这条链，你不只能查性能，设计系统也会更稳。",
+    "audio": "closing/14.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 15,
+    "text": "HTTP/3、WebTransport、边缘计算还在演进，流程会变。",
+    "audio": "closing/15.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 16,
+    "text": "但盯住每一毫秒延迟、理清资源依赖、平衡安全和性能，这点不会变。",
+    "audio": "closing/16.mp3"
+  },
+  {
+    "chapter": "closing",
+    "step": 17,
+    "text": "评论区聊聊：你踩过哪个环节的坑？DevTools 里哪一栏帮过你最多？",
+    "audio": "closing/17.mp3"
+  }
+]

@@ -1,0 +1,53 @@
+.dns-scene { color: var(--text); display: flex; flex-direction: column; justify-content: center; min-height: 100%; gap: var(--space-5); }
+.dns-hero-num { font-size: 200px; color: var(--accent); line-height: 0.85; }
+.dns-hero-title { font-size: 96px; font-weight: 200; margin: 0; }
+
+.dns-flow { display: flex; align-items: center; gap: var(--space-7); flex-wrap: wrap; }
+.dns-domain { font-family: var(--font-mono); font-size: 48px; }
+.dns-flow-arrow { font-size: 64px; color: var(--accent); }
+.dns-ip { font-size: 72px; color: var(--accent); }
+
+.dns-layer-stack { display: flex; flex-direction: column; gap: 12px; width: 85%; }
+.dns-layer-past { padding: 12px 20px; font-size: 24px; color: var(--text-faint); border-left: 2px solid var(--rule); }
+.dns-layer-active {
+  display: flex; gap: var(--space-5); padding: var(--space-5);
+  border: var(--rule-w) solid var(--accent); background: var(--accent-soft);
+  animation: dns-pop 500ms forwards;
+}
+.dns-hit { box-shadow: 0 0 0 4px var(--accent-glow); }
+@keyframes dns-pop { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: none; } }
+.dns-layer-num { font-size: 72px; line-height: 1; }
+.dns-layer-title { font-size: 40px; font-weight: 200; margin: 0; }
+.dns-layer-sub { font-family: var(--font-mono); font-size: 18px; color: var(--text-mute); margin: 8px 0 0; }
+
+.dns-cname { flex-direction: row; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
+.dns-code { font-family: var(--font-mono); font-size: 32px; padding: 16px 24px; border: var(--rule-w) solid var(--rule); }
+.dns-cname-arrow { color: var(--accent); font-size: 28px; }
+
+.dns-dual { display: flex; gap: var(--space-5); width: 80%; }
+.dns-dual-lane {
+  flex: 1; padding: var(--space-7); text-align: center; font-size: 36px; font-weight: 200;
+  border: var(--rule-w) solid var(--rule); animation: dns-race 1.5s infinite;
+}
+.dns-ipv6 { animation-delay: 0s; }
+.dns-ipv4 { animation-delay: 0.2s; }
+.dns-winner { border-color: var(--accent); background: var(--accent-soft); }
+@keyframes dns-race { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+.dns-compare { display: flex; gap: var(--space-7); }
+.dns-compare-col { padding: var(--space-7); border: var(--rule-w) solid var(--rule); font-size: 40px; font-weight: 200; display: flex; flex-direction: column; gap: 12px; }
+.dns-compare-muted { opacity: 0.5; }
+.dns-compare-tag { font-family: var(--font-mono); font-size: 14px; color: var(--accent); }
+
+.dns-timing { width: 75%; }
+.dns-timing-bar { margin-top: 16px; height: 48px; background: var(--surface-2); position: relative; }
+.dns-timing-fill { position: absolute; left: 0; top: 0; height: 100%; width: 35%; background: var(--accent); animation: dns-grow 1s forwards; }
+@keyframes dns-grow { from { width: 0; } }
+.dns-timing-label { font-family: var(--font-mono); font-size: 20px; }
+
+.dns-zero { align-items: center; text-align: center; }
+.dns-zero-num { font-size: 240px; color: var(--accent); }
+.dns-zero-sub { font-size: 36px; color: var(--text-2); margin: 0; }
+
+.dns-close-h { font-size: 80px; font-weight: 200; margin: 0; }
+.dns-close-p { font-size: 48px; color: var(--accent); margin: 0; }

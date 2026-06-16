@@ -1,0 +1,8 @@
+[
+  "data:、blob: 这种内联协议，直接在当前页渲染。",
+  "当前页有没保存的表单，可能弹 beforeunload 问你走不走。",
+  "新导航会新建一条 Session History，换掉当前 document。",
+  "除非是同文档导航，比如 hashchange 或 pushState。",
+  "真正发请求之前，还有几道安全关卡。",
+  "HSTS 记得住：这域名以前说过必须 HTTPS，http 会被强制改成 https。"
+]

@@ -1,0 +1,10 @@
+{
+  "kind": "chapter_anchor",
+  "checklist": [
+    { "id": "theme_fit", "label": "视觉气质符合所选主题", "required": true },
+    { "id": "pacing", "label": "节奏合理（步速/信息密度）", "required": true },
+    { "id": "motion", "label": "内容驱动动画到位", "required": true },
+    { "id": "dual_source", "label": "双源：画面含 article 细节", "required": false, "when": "inputType=document" },
+    { "id": "anti_ai", "label": "反 AI 味（见 L2 报告）", "required": false }
+  ]
+}

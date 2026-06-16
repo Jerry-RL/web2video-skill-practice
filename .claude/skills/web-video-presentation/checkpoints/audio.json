@@ -1,0 +1,8 @@
+{
+  "kind": "audio",
+  "optional": true,
+  "checklist": [
+    { "id": "segments_reviewed", "label": "已核对 audio-segments.json 全文", "required": true },
+    { "id": "provider_picked", "label": "已选择 TTS Provider", "required": true }
+  ]
+}

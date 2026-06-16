@@ -1,0 +1,134 @@
+{
+  "$schema": "https://doc2video.local/schemas/skill-pack-v1.json",
+  "id": "web-video-presentation",
+  "version": "1.2.2",
+  "apiVersion": "doc2video.skill/v1",
+  "displayName": "Web Video Presentation",
+  "displayNameZh": "网页视频演示",
+  "description": "Turn articles and scripts into click-driven 16:9 web presentations for screen recording. Methodology + Vite/React scaffold + theme tokens + optional TTS.",
+  "descriptionZh": "把文章或口播稿做成可录屏的 16:9 点击驱动网页演示。含方法论、脚手架、主题与可选 TTS。",
+  "author": {
+    "name": "garden-skills",
+    "url": "https://github.com/ConardLi/garden-skills"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/ConardLi/garden-skills/tree/main/skills/web-video-presentation",
+
+  "pipelineProfile": "doc2video-presentation-v1",
+  "compat": {
+    "platform": ">=0.3.0",
+    "agentRuntimes": ["cursor-local"]
+  },
+
+  "artifacts": {
+    "layout": "doc2video-web-video/v1",
+    "paths": {
+      "article": "source/article.md",
+      "extractionNotes": "source/extraction-notes.md",
+      "script": "content/script.md",
+      "outline": "content/outline.md",
+      "themeManifest": "content/theme.json",
+      "presentationRoot": "presentation/",
+      "chaptersRegistry": "presentation/src/registry/chapters.ts",
+      "stepperHook": "presentation/src/hooks/useStepper.ts",
+      "audioSegments": "presentation/audio-segments.json",
+      "audioRoot": "presentation/public/audio/"
+    }
+  },
+
+  "stages": {
+    "CONTENT_PLAN": {
+      "handler": "agent",
+      "promptTemplate": "prompts/content-plan.md",
+      "references": [
+        "references/SCRIPT-STYLE.md",
+        "references/OUTLINE-FORMAT.md"
+      ],
+      "outputs": ["content/script.md", "content/outline.md"],
+      "l1GateRefs": ["SCRIPT-STRUCT", "OUTLINE-STRUCT"],
+      "l2GateRefs": ["SCRIPT-STYLE", "OUTLINE-PACING"]
+    },
+    "SCAFFOLD": {
+      "handler": "shell",
+      "entry": "scripts/scaffold.sh",
+      "args": ["{{paths.presentationRoot}}", "--theme={{config.themeId}}"],
+      "cwd": "{{workspace}}",
+      "postHooks": ["remove-example-chapter"]
+    },
+    "CHAPTER_ANCHOR": {
+      "handler": "agent",
+      "promptTemplate": "prompts/chapter.md",
+      "mode": "anchor",
+      "references": ["references/CHAPTER-CRAFT.md"],
+      "forbiddenGlobs": [
+        "presentation/src/registry/**",
+        "presentation/src/App.tsx"
+      ],
+      "l1GateRefs": ["CHAPTER-FILES", "CHAPTER-NO-REGISTRY", "NARRATIONS-SYNC", "TSC"],
+      "l2GateRefs": ["CHAPTER-CRAFT"]
+    },
+    "CHAPTER_BATCH": {
+      "handler": "agent",
+      "promptTemplate": "prompts/chapter.md",
+      "mode": "single",
+      "references": ["references/CHAPTER-CRAFT.md"],
+      "forbiddenGlobs": ["presentation/src/registry/**", "presentation/src/App.tsx"],
+      "l1GateRefs": ["CHAPTER-FILES", "CHAPTER-NO-REGISTRY", "NARRATIONS-SYNC", "TSC"],
+      "l2GateRefs": ["CHAPTER-CRAFT"]
+    },
+    "CHAPTER_REGISTRY": {
+      "handler": "platform",
+      "delegate": "registry-merge-v1"
+    },
+    "AUDIO_PREP": {
+      "handler": "compose",
+      "optional": true,
+      "steps": [
+        { "shell": "npm run extract-narrations", "cwd": "{{paths.presentationRoot}}" }
+      ],
+      "l1GateRefs": ["AUDIO-SEGMENTS"]
+    },
+    "AUDIO_SYNTH": {
+      "handler": "shell",
+      "optional": true,
+      "entry": "presentation/scripts/synthesize-audio.mjs",
+      "cwd": "{{workspace}}"
+    },
+    "VALIDATE": {
+      "handler": "compose",
+      "steps": [
+        { "shell": "npm ci", "cwd": "{{paths.presentationRoot}}" },
+        { "shell": "npx tsc --noEmit", "cwd": "{{paths.presentationRoot}}" },
+        { "shell": "npm run build", "cwd": "{{paths.presentationRoot}}" }
+      ],
+      "l1GateRefs": ["TSC", "VITE-BUILD"]
+    }
+  },
+
+  "checkpoints": {
+    "plan": { "template": "checkpoints/plan.json" },
+    "chapter_anchor": { "template": "checkpoints/anchor.json" },
+    "audio": { "template": "checkpoints/audio.json", "optional": true }
+  },
+
+  "themes": {
+    "dir": "themes",
+    "default": "swiss-ikb"
+  },
+
+  "limits": {
+    "default": {
+      "maxChars": 15000,
+      "maxChapters": 5,
+      "maxTotalSteps": 60,
+      "maxStepsPerChapter": 20
+    }
+  },
+
+  "permissions": {
+    "networkEgress": false,
+    "maxPackSizeMb": 50,
+    "allowShell": true,
+    "allowedShellPaths": ["scripts/**", "presentation/scripts/**"]
+  }
+}
